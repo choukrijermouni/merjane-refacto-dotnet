@@ -15,6 +15,7 @@ namespace Refacto.DotNet.Controllers.Services.Impl
 
         public void Process(Product product, DateTime now)
         {
+            // Not written as "<=": a product without an expiry date must not be sold.
             bool isExpired = !(product.ExpiryDate > now.Date);
 
             if (!isExpired && product.Available > 0)
